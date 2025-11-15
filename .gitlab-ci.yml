@@ -1,0 +1,7 @@
+include:
+  - project: 'gimovn/infras/ci-template'
+    ref: 'main'
+    file: '/.gitlab-ci-app.v2.2.0.yml'
+
+variables:
+  PROJECT_NAME: golang-project-base
