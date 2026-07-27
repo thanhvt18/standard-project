@@ -2,7 +2,7 @@ package constant
 
 const (
 	SERVICE_NAME                  = "golang-base-project"
-	COMPANY                       = "GIMO"
+	COMPANY                       = "COMX"
 	PREFIX_ERROR                  = "BAS"
 	SUCCESS_CODE                  = "200"
 	SUCCESS_MESSAGE               = "Success"

@@ -2,7 +2,8 @@ package customer_onboard_status
 
 import (
 	"context"
-	"gimo.com/golang-base-project/internal/shared/utils/zaplog_util"
+
+	"comx.com/golang-base-project/internal/shared/utils/zaplog_util"
 	"github.com/IBM/sarama"
 	"go.uber.org/zap"
 )

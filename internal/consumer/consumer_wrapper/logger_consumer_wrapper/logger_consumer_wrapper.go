@@ -2,10 +2,11 @@ package logger_consumer_wrapper
 
 import (
 	"context"
-	"gimo.com/golang-base-project/internal/shared/constant"
-	"gimo.com/golang-base-project/library/custom/zap_log"
-	"gimo.com/golang-base-project/library/gkafka/gconsumer"
-	"gimo.com/golang-base-project/library/tracing"
+
+	"comx.com/golang-base-project/internal/shared/constant"
+	"comx.com/golang-base-project/library/custom/zap_log"
+	"comx.com/golang-base-project/library/gkafka/gconsumer"
+	"comx.com/golang-base-project/library/tracing"
 	"github.com/IBM/sarama"
 	"go.uber.org/zap"
 )

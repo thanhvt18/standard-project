@@ -3,9 +3,10 @@ package http_utils
 import (
 	"bytes"
 	"fmt"
-	"gimo.com/golang-base-project/internal/shared/utils/jsoniter"
 	"net/http"
 	"net/url"
+
+	"comx.com/golang-base-project/internal/shared/utils/jsoniter"
 )
 
 func NewPostHttpRequest(url string, data interface{}) (*http.Request, error) {

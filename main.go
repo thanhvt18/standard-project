@@ -1,9 +1,10 @@
 package main
 
 import (
-	"gimo.com/golang-base-project/cmd"
 	"log"
 	"os"
+
+	"comx.com/golang-base-project/cmd"
 )
 
 func main() {

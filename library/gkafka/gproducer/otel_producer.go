@@ -3,7 +3,9 @@ package gproducer
 import (
 	"context"
 	"fmt"
-	"gimo.com/golang-base-project/library/tracing"
+	"strconv"
+
+	"comx.com/golang-base-project/library/tracing"
 	"github.com/IBM/sarama"
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
@@ -11,7 +13,6 @@ import (
 	"go.opentelemetry.io/otel/propagation"
 	semconv "go.opentelemetry.io/otel/semconv/v1.17.0"
 	"go.opentelemetry.io/otel/trace"
-	"strconv"
 )
 
 type (

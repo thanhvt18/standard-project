@@ -2,23 +2,24 @@ package response
 
 import (
 	"context"
-	"gimo.com/golang-base-project/internal/shared/adapter/alert"
-	"gimo.com/golang-base-project/internal/shared/constant"
-	"gimo.com/golang-base-project/internal/shared/gerror"
-	"gimo.com/golang-base-project/library/tracing"
-	"github.com/gin-gonic/gin"
 	"net/http"
+
+	"comx.com/golang-base-project/internal/shared/adapter/alert"
+	"comx.com/golang-base-project/internal/shared/constant"
+	"comx.com/golang-base-project/internal/shared/gerror"
+	"comx.com/golang-base-project/library/tracing"
+	"github.com/gin-gonic/gin"
 )
 
-type GimoCommonResponse struct {
+type ComxCommonResponse struct {
 	Code    string `json:"code"`
 	Message string `json:"message"`
 	Result  any    `json:"result"`
 	TraceId string `json:"trace_id"`
 }
 
-func WriteGimoResponse(c *gin.Context, result any) {
-	c.JSON(200, GimoCommonResponse{
+func WriteComxResponse(c *gin.Context, result any) {
+	c.JSON(200, ComxCommonResponse{
 		Code:    constant.SUCCESS_CODE,
 		Message: constant.SUCCESS_MESSAGE,
 		Result:  result,
@@ -26,11 +27,11 @@ func WriteGimoResponse(c *gin.Context, result any) {
 	})
 }
 
-func WriteGimoError(c *gin.Context, err gerror.GError) {
+func WriteComxError(c *gin.Context, err gerror.GError) {
 	if err.ShouldAlert {
-		sendAlert(c, alert.FromGimoException(err))
+		sendAlert(c, alert.FromComxException(err))
 	}
-	c.AbortWithStatusJSON(err.HttpStatus, GimoCommonResponse{
+	c.AbortWithStatusJSON(err.HttpStatus, ComxCommonResponse{
 		Code:    err.Code,
 		Message: err.Message,
 		Result:  nil,
@@ -40,7 +41,7 @@ func WriteGimoError(c *gin.Context, err gerror.GError) {
 
 func WriteInternalError(c *gin.Context, err error) {
 	sendAlert(c, alert.FromInternalException(err))
-	c.AbortWithStatusJSON(http.StatusInternalServerError, GimoCommonResponse{
+	c.AbortWithStatusJSON(http.StatusInternalServerError, ComxCommonResponse{
 		Code:    constant.INTERNAL_SERVER_ERROR_CODE,
 		Message: constant.INTERNAL_SERVER_ERROR_MESSAGE,
 		Result:  nil,

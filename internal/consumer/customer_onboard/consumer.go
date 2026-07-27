@@ -2,9 +2,10 @@ package customer_onboard
 
 import (
 	"context"
-	"gimo.com/golang-base-project/configs"
-	"gimo.com/golang-base-project/internal/shared/utils/zaplog_util"
-	"gimo.com/golang-base-project/library/gkafka/gproducer"
+
+	"comx.com/golang-base-project/configs"
+	"comx.com/golang-base-project/internal/shared/utils/zaplog_util"
+	"comx.com/golang-base-project/library/gkafka/gproducer"
 	"github.com/IBM/sarama"
 	"go.uber.org/zap"
 )

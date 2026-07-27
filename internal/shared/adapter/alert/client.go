@@ -2,15 +2,16 @@ package alert
 
 import (
 	"context"
-	"gimo.com/golang-base-project/configs"
-	"gimo.com/golang-base-project/internal/shared/adapter"
-	"gimo.com/golang-base-project/internal/shared/adapter/middleware/http_log"
-	"gimo.com/golang-base-project/internal/shared/utils/http_utils"
-	"gimo.com/golang-base-project/internal/shared/utils/zaplog_util"
-	"go.uber.org/zap"
 	"net/http"
 	"sync"
 	"sync/atomic"
+
+	"comx.com/golang-base-project/configs"
+	"comx.com/golang-base-project/internal/shared/adapter"
+	"comx.com/golang-base-project/internal/shared/adapter/middleware/http_log"
+	"comx.com/golang-base-project/internal/shared/utils/http_utils"
+	"comx.com/golang-base-project/internal/shared/utils/zaplog_util"
+	"go.uber.org/zap"
 )
 
 type (

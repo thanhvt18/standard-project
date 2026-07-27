@@ -1,10 +1,11 @@
 package trace
 
 import (
-	"gimo.com/golang-base-project/library/tracing"
+	"strings"
+
+	"comx.com/golang-base-project/library/tracing"
 	"github.com/gin-gonic/gin"
 	"go.opentelemetry.io/otel/attribute"
-	"strings"
 )
 
 func OtelMiddleware() gin.HandlerFunc {

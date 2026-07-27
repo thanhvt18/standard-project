@@ -2,11 +2,12 @@ package backoff_wrapper
 
 import (
 	"context"
-	"gimo.com/golang-base-project/library/gkafka/gconsumer"
+	"time"
+
+	"comx.com/golang-base-project/library/gkafka/gconsumer"
 	"github.com/IBM/sarama"
 	"github.com/cenkalti/backoff/v4"
 	"go.uber.org/zap"
-	"time"
 )
 
 type (

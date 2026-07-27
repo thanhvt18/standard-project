@@ -1,17 +1,23 @@
 package consumer
 
 import (
-	"gimo.com/golang-base-project/configs"
-	"gimo.com/golang-base-project/internal/consumer/consumer_wrapper/logger_consumer_wrapper"
-	"gimo.com/golang-base-project/internal/consumer/customer_onboard"
-	"gimo.com/golang-base-project/internal/consumer/customer_onboard_status"
-	"gimo.com/golang-base-project/internal/consumer/helloworld"
-	"gimo.com/golang-base-project/library/gkafka/gconsumer"
-	"gimo.com/golang-base-project/library/gserver"
+	"log"
+
+	"comx.com/golang-base-project/configs"
+	"comx.com/golang-base-project/internal/consumer/consumer_wrapper/logger_consumer_wrapper"
+	"comx.com/golang-base-project/internal/consumer/customer_onboard"
+	"comx.com/golang-base-project/internal/consumer/customer_onboard_status"
+	"comx.com/golang-base-project/internal/consumer/helloworld"
+	"comx.com/golang-base-project/library/gkafka/gconsumer"
+	"comx.com/golang-base-project/library/gserver"
 	"go.uber.org/zap"
 )
 
 func InitSever(cfg configs.Config, logger *zap.Logger) {
+	if !cfg.Kafka.Enabled {
+		log.Panic("Kafka is not enabled")
+		return
+	}
 	go func() {
 		server := gserver.NewGinServer(cfg.Server.Name, cfg.Server.Version)
 		server.Run(cfg.Server.Port)

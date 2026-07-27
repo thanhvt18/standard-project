@@ -2,7 +2,8 @@ package zaplog_util
 
 import (
 	"context"
-	"gimo.com/golang-base-project/internal/shared/constant"
+
+	"comx.com/golang-base-project/internal/shared/constant"
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
 )

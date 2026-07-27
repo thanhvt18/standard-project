@@ -2,10 +2,11 @@ package ctxzap
 
 import (
 	"context"
-	"gimo.com/golang-base-project/internal/api/middleware/trace"
-	"gimo.com/golang-base-project/internal/shared/constant"
-	"gimo.com/golang-base-project/internal/shared/utils/zaplog_util"
-	"gimo.com/golang-base-project/library/custom/zap_log"
+
+	"comx.com/golang-base-project/internal/api/middleware/trace"
+	"comx.com/golang-base-project/internal/shared/constant"
+	"comx.com/golang-base-project/internal/shared/utils/zaplog_util"
+	"comx.com/golang-base-project/library/custom/zap_log"
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
 )

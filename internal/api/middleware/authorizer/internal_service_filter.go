@@ -2,14 +2,15 @@ package authorizer
 
 import (
 	"encoding/base64"
-	"gimo.com/golang-base-project/configs"
-	"gimo.com/golang-base-project/internal/api/middleware/ctxzap"
-	"gimo.com/golang-base-project/internal/shared/gerror"
-	"gimo.com/golang-base-project/internal/shared/utils/response"
-	"gimo.com/golang-base-project/internal/shared/utils/zaplog_util"
+	"strings"
+
+	"comx.com/golang-base-project/configs"
+	"comx.com/golang-base-project/internal/api/middleware/ctxzap"
+	"comx.com/golang-base-project/internal/shared/gerror"
+	"comx.com/golang-base-project/internal/shared/utils/response"
+	"comx.com/golang-base-project/internal/shared/utils/zaplog_util"
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
-	"strings"
 )
 
 func DoFilterInternalMiddleware(cfg configs.Config) gin.HandlerFunc {
@@ -20,14 +21,14 @@ func DoFilterInternalMiddleware(cfg configs.Config) gin.HandlerFunc {
 			authHeader := c.GetHeader("Authorization")
 			if strings.TrimSpace(authHeader) == "" {
 				zaplog_util.Extract(c).Debug("Authorization header required")
-				response.WriteGimoError(c, gerror.ErrAccessDenied)
+				response.WriteComxError(c, gerror.ErrAccessDenied)
 				return
 			}
 
 			prefix := "Basic "
 			if !strings.HasPrefix(authHeader, prefix) {
 				zaplog_util.Extract(c).Debug("Invalid authentication method")
-				response.WriteGimoError(c, gerror.ErrAccessDenied)
+				response.WriteComxError(c, gerror.ErrAccessDenied)
 				return
 			}
 
@@ -35,7 +36,7 @@ func DoFilterInternalMiddleware(cfg configs.Config) gin.HandlerFunc {
 			decodedBytes, err := base64.StdEncoding.DecodeString(encodedCredentials)
 			if err != nil {
 				zaplog_util.Extract(c).Debug("Invalid authorization header")
-				response.WriteGimoError(c, gerror.ErrAccessDenied)
+				response.WriteComxError(c, gerror.ErrAccessDenied)
 				return
 			}
 
@@ -59,7 +60,7 @@ func DoFilterInternalMiddleware(cfg configs.Config) gin.HandlerFunc {
 				c.Next()
 			} else {
 				zaplog_util.Extract(c).Debug("No internal service match username and password")
-				response.WriteGimoError(c, gerror.ErrAccessDenied)
+				response.WriteComxError(c, gerror.ErrAccessDenied)
 			}
 		}
 	}

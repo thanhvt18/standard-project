@@ -1,5 +1,5 @@
 include:
-  - project: 'gimovn/infras/ci-template'
+  - project: 'comxvn/infras/ci-template'
     ref: 'main'
     file: '/.gitlab-ci-app.v2.2.0.yml'
 

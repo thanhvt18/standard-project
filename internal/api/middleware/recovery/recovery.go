@@ -3,8 +3,9 @@ package recovery
 import (
 	"errors"
 	"fmt"
-	"gimo.com/golang-base-project/internal/shared/utils/response"
-	"gimo.com/golang-base-project/internal/shared/utils/zaplog_util"
+
+	"comx.com/golang-base-project/internal/shared/utils/response"
+	"comx.com/golang-base-project/internal/shared/utils/zaplog_util"
 	"github.com/gin-gonic/gin"
 )
 

@@ -2,12 +2,13 @@ package job
 
 import (
 	"context"
-	"gimo.com/golang-base-project/configs"
-	"gimo.com/golang-base-project/internal/job/helloworld"
-	"go.uber.org/zap"
 	"os"
 	"os/signal"
 	"syscall"
+
+	"comx.com/golang-base-project/configs"
+	"comx.com/golang-base-project/internal/job/helloworld"
+	"go.uber.org/zap"
 )
 
 func doWork(ctx context.Context, cfg configs.Config) {

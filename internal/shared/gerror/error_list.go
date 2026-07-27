@@ -1,8 +1,9 @@
 package gerror
 
 import (
-	"gimo.com/golang-base-project/internal/shared/constant"
 	"net/http"
+
+	"comx.com/golang-base-project/internal/shared/constant"
 )
 
 var (

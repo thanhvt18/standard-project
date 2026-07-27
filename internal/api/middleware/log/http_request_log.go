@@ -1,11 +1,12 @@
 package log
 
 import (
-	"gimo.com/golang-base-project/internal/api/middleware/ctxzap"
-	"github.com/gin-gonic/gin"
-	"go.uber.org/zap"
 	"strings"
 	"time"
+
+	"comx.com/golang-base-project/internal/api/middleware/ctxzap"
+	"github.com/gin-gonic/gin"
+	"go.uber.org/zap"
 )
 
 func HttpRequestLoggerMiddleware() gin.HandlerFunc {

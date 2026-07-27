@@ -2,21 +2,22 @@ package cmd
 
 import (
 	"context"
-	"gimo.com/golang-base-project/configs"
-	"gimo.com/golang-base-project/internal/api"
-	"gimo.com/golang-base-project/internal/consumer"
-	"gimo.com/golang-base-project/internal/job"
-	"gimo.com/golang-base-project/internal/shared/adapter/alert"
-	"gimo.com/golang-base-project/library/gdatabase"
-	"gimo.com/golang-base-project/library/gdatabase/migrate"
-	"gimo.com/golang-base-project/library/gkafka/gproducer"
-	"gimo.com/golang-base-project/library/monitor"
-	"gimo.com/golang-base-project/library/tracing"
+	"os"
+
+	"comx.com/golang-base-project/configs"
+	"comx.com/golang-base-project/internal/api"
+	"comx.com/golang-base-project/internal/consumer"
+	"comx.com/golang-base-project/internal/job"
+	"comx.com/golang-base-project/internal/shared/adapter/alert"
+	"comx.com/golang-base-project/library/gdatabase"
+	"comx.com/golang-base-project/library/gdatabase/migrate"
+	"comx.com/golang-base-project/library/gkafka/gproducer"
+	"comx.com/golang-base-project/library/monitor"
+	"comx.com/golang-base-project/library/tracing"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/sagikazarmark/slog-shim"
 	"github.com/urfave/cli/v2"
 	"go.uber.org/zap"
-	"os"
 )
 
 func Run(args []string) error {
@@ -93,6 +94,7 @@ func serverAction(ctx *cli.Context, cfg configs.Config, logger *zap.Logger) erro
 
 	api.InitHttpSever(cfg, logger)
 	return nil
+
 }
 
 func consumerAction(ctx *cli.Context, cfg configs.Config, logger *zap.Logger) error {

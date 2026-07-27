@@ -2,12 +2,13 @@ package gproducer
 
 import (
 	"context"
-	"gimo.com/golang-base-project/library/gkafka"
-	"github.com/IBM/sarama"
-	jsonLib "github.com/json-iterator/go"
 	"log"
 	"log/slog"
 	"strings"
+
+	"comx.com/golang-base-project/library/gkafka"
+	"github.com/IBM/sarama"
+	jsonLib "github.com/json-iterator/go"
 )
 
 type (
@@ -17,6 +18,10 @@ type (
 )
 
 func NewProducer(cfg gkafka.KafkaConfig) *GProducer {
+	if !cfg.Enabled {
+		return nil
+	}
+
 	slog.Info("Starting a new Sarama producer")
 
 	version, err := sarama.ParseKafkaVersion(cfg.Version)

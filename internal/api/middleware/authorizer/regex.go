@@ -1,8 +1,9 @@
 package authorizer
 
 import (
-	"gimo.com/golang-base-project/internal/shared/utils/regex"
 	"strings"
+
+	"comx.com/golang-base-project/internal/shared/utils/regex"
 )
 
 func isInternalPath(url string) bool {

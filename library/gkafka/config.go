@@ -1,13 +1,15 @@
 package gkafka
 
 import (
-	"gimo.com/golang-base-project/internal/shared/constant"
-	"github.com/IBM/sarama"
 	"time"
+
+	"comx.com/golang-base-project/internal/shared/constant"
+	"github.com/IBM/sarama"
 )
 
 type (
 	KafkaConfig struct {
+		Enabled  bool                `json:"enabled" mapstructure:"enabled"`
 		Brokers  string              `json:"brokers" mapstructure:"brokers"`
 		Version  string              `json:"version" mapstructure:"version"`
 		Verbose  bool                `json:"verbose" mapstructure:"verbose"`
@@ -34,6 +36,7 @@ type (
 func DefaultConfig() KafkaConfig {
 	defaultCfg := sarama.NewConfig()
 	return KafkaConfig{
+		Enabled: true,
 		Brokers: "localhost:9092",
 		Version: "2.1.0",
 		Verbose: false,

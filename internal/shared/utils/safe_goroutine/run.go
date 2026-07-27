@@ -3,9 +3,10 @@ package safe_goroutine
 import (
 	"context"
 	"fmt"
-	"gimo.com/golang-base-project/internal/shared/adapter/alert"
 	"log/slog"
 	"runtime"
+
+	"comx.com/golang-base-project/internal/shared/adapter/alert"
 )
 
 func Run(ctx context.Context, doFunc func(ctx context.Context), title string) {

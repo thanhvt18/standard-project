@@ -2,10 +2,6 @@ package gserver
 
 import (
 	"context"
-	"gimo.com/golang-base-project/library/gvalidator"
-	"github.com/gin-gonic/gin"
-	"github.com/gin-gonic/gin/binding"
-	"github.com/prometheus/client_golang/prometheus/promhttp"
 	"log/slog"
 	"net/http"
 	"os"
@@ -13,6 +9,11 @@ import (
 	"strconv"
 	"syscall"
 	"time"
+
+	"comx.com/golang-base-project/library/gvalidator"
+	"github.com/gin-gonic/gin"
+	"github.com/gin-gonic/gin/binding"
+	"github.com/prometheus/client_golang/prometheus/promhttp"
 )
 
 type (

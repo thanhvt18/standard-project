@@ -3,11 +3,13 @@ package configs
 import (
 	"bytes"
 	"encoding/json"
-	"gimo.com/golang-base-project/internal/shared/constant"
-	"github.com/pkg/errors"
-	"github.com/spf13/viper"
 	"strings"
 	"sync"
+
+	"comx.com/golang-base-project/internal/shared/constant"
+	"github.com/joho/godotenv"
+	"github.com/pkg/errors"
+	"github.com/spf13/viper"
 )
 
 var (
@@ -22,6 +24,10 @@ func GetConfig() Config {
 
 // Load system env config
 func Load() (Config, error) {
+	err := godotenv.Load()
+	if err != nil {
+		return Config{}, errors.Wrap(err, "error loading .env file")
+	}
 
 	c := loadDefaultConfig()
 	configBuffer, err := json.Marshal(c)

@@ -1,22 +1,23 @@
 package api
 
 import (
-	docs "gimo.com/golang-base-project/api/docs"
-	"gimo.com/golang-base-project/configs"
-	"gimo.com/golang-base-project/internal/api/controller/rest/admin"
-	"gimo.com/golang-base-project/internal/api/controller/rest/ainternal"
-	"gimo.com/golang-base-project/internal/api/controller/rest/app"
-	"gimo.com/golang-base-project/internal/api/middleware/authorizer"
-	"gimo.com/golang-base-project/internal/api/middleware/ctxzap"
-	"gimo.com/golang-base-project/internal/api/middleware/log"
-	"gimo.com/golang-base-project/internal/api/middleware/recovery"
-	"gimo.com/golang-base-project/internal/api/middleware/trace"
-	"gimo.com/golang-base-project/library/gserver"
+	"net/http"
+
+	docs "comx.com/golang-base-project/api/docs"
+	"comx.com/golang-base-project/configs"
+	"comx.com/golang-base-project/internal/api/controller/rest/admin"
+	"comx.com/golang-base-project/internal/api/controller/rest/ainternal"
+	"comx.com/golang-base-project/internal/api/controller/rest/app"
+	"comx.com/golang-base-project/internal/api/middleware/authorizer"
+	"comx.com/golang-base-project/internal/api/middleware/ctxzap"
+	"comx.com/golang-base-project/internal/api/middleware/log"
+	"comx.com/golang-base-project/internal/api/middleware/recovery"
+	"comx.com/golang-base-project/internal/api/middleware/trace"
+	"comx.com/golang-base-project/library/gserver"
 	"github.com/gin-gonic/gin"
 	swaggerfiles "github.com/swaggo/files"
 	ginSwagger "github.com/swaggo/gin-swagger"
 	"go.uber.org/zap"
-	"net/http"
 )
 
 // Register Client type

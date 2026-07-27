@@ -4,11 +4,6 @@ package gconsumer
 import (
 	"context"
 	"errors"
-	"gimo.com/golang-base-project/configs"
-	"gimo.com/golang-base-project/library/gkafka"
-	"github.com/IBM/sarama"
-	"github.com/sagikazarmark/slog-shim"
-	"golang.org/x/exp/maps"
 	"log"
 	"os"
 	"os/signal"
@@ -16,6 +11,12 @@ import (
 	"strings"
 	"sync"
 	"syscall"
+
+	"comx.com/golang-base-project/configs"
+	"comx.com/golang-base-project/library/gkafka"
+	"github.com/IBM/sarama"
+	"github.com/sagikazarmark/slog-shim"
+	"golang.org/x/exp/maps"
 )
 
 type (
@@ -27,6 +28,10 @@ type (
 )
 
 func NewConsumerGroup(cfg gkafka.KafkaConfig, topicsHandler map[string]TopicHandler) GConsumerGroup {
+	if !cfg.Enabled {
+		log.Println("Kafka is not enabled")
+		return GConsumerGroup{}
+	}
 	slog.Info("Starting a new Sarama consumer")
 
 	version, err := sarama.ParseKafkaVersion(cfg.Version)

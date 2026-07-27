@@ -1,11 +1,12 @@
 package gproducer
 
 import (
-	"gimo.com/golang-base-project/library/gkafka"
 	"log"
 	"log/slog"
 	"sync"
 	"sync/atomic"
+
+	"comx.com/golang-base-project/library/gkafka"
 )
 
 var (
@@ -15,6 +16,9 @@ var (
 )
 
 func SetupProducer(cfg gkafka.KafkaConfig) {
+	if !cfg.Enabled {
+		return
+	}
 	slog.Info("Setup a new Sarama producer")
 	delegateProducerOne.Do(func() {
 		producer := NewGOtelProducer(*NewProducer(cfg))
@@ -32,5 +36,10 @@ func GetProducer() *GOtelProducer {
 
 func CloseProducer() error {
 	slog.Info("Closing Sarama producer")
-	return GetProducer().Close()
+	producer, ok := globalProducer.Load().(*GOtelProducer)
+	if !ok {
+		log.Println("Not setup kafka producer client")
+		return nil
+	}
+	return producer.Close()
 }

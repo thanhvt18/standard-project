@@ -2,17 +2,18 @@ package gconsumer
 
 import (
 	"fmt"
-	"gimo.com/golang-base-project/internal/shared/adapter/alert"
-	"gimo.com/golang-base-project/library/tracing"
+	"log/slog"
+	"runtime"
+	"strconv"
+
+	"comx.com/golang-base-project/internal/shared/adapter/alert"
+	"comx.com/golang-base-project/library/tracing"
 	"github.com/IBM/sarama"
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/propagation"
 	semconv "go.opentelemetry.io/otel/semconv/v1.17.0"
 	"go.opentelemetry.io/otel/trace"
-	"log/slog"
-	"runtime"
-	"strconv"
 )
 
 type (

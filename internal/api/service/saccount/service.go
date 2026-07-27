@@ -1,7 +1,7 @@
 package saccount
 
 import (
-	"gimo.com/golang-base-project/internal/shared/utils/zaplog_util"
+	"comx.com/golang-base-project/internal/shared/utils/zaplog_util"
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
 )

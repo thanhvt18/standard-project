@@ -2,8 +2,6 @@ package gvalidator
 
 import (
 	"fmt"
-	"gimo.com/golang-base-project/library/gvalidator/vi"
-	"github.com/iancoleman/strcase"
 	"log"
 	"net/mail"
 	"reflect"
@@ -11,6 +9,9 @@ import (
 	"strings"
 	"sync"
 	"time"
+
+	"comx.com/golang-base-project/library/gvalidator/vi"
+	"github.com/iancoleman/strcase"
 
 	"github.com/go-playground/locales/en"
 	ut "github.com/go-playground/universal-translator"

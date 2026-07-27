@@ -1,12 +1,12 @@
 package configs
 
 import (
-	"gimo.com/golang-base-project/internal/shared/adapter"
-	"gimo.com/golang-base-project/internal/shared/constant"
-	"gimo.com/golang-base-project/library/custom/zap_log"
-	"gimo.com/golang-base-project/library/gdatabase"
-	"gimo.com/golang-base-project/library/gkafka"
-	"gimo.com/golang-base-project/library/tracing"
+	"comx.com/golang-base-project/internal/shared/adapter"
+	"comx.com/golang-base-project/internal/shared/constant"
+	"comx.com/golang-base-project/library/custom/zap_log"
+	"comx.com/golang-base-project/library/gdatabase"
+	"comx.com/golang-base-project/library/gkafka"
+	"comx.com/golang-base-project/library/tracing"
 )
 
 type (

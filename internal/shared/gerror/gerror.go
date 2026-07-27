@@ -2,9 +2,10 @@ package gerror
 
 import (
 	"fmt"
-	"gimo.com/golang-base-project/internal/shared/constant"
 	"net/http"
 	"strings"
+
+	"comx.com/golang-base-project/internal/shared/constant"
 )
 
 const prefix = constant.PREFIX_ERROR

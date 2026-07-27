@@ -4,12 +4,13 @@ import (
 	"bytes"
 	"context"
 	"fmt"
-	"gimo.com/golang-base-project/internal/shared/utils/zaplog_util"
-	"gimo.com/golang-base-project/library/tracing"
-	"github.com/gin-gonic/gin"
 	"io"
 	"net/http"
 	"strings"
+
+	"comx.com/golang-base-project/internal/shared/utils/zaplog_util"
+	"comx.com/golang-base-project/library/tracing"
+	"github.com/gin-gonic/gin"
 )
 
 // HttpClient is a custom HTTP client that logs request and response data

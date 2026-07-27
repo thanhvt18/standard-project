@@ -2,16 +2,18 @@ package gdatabase
 
 import (
 	"crypto/tls"
-	"gimo.com/golang-base-project/library/cert"
+	"log"
+	"sync"
+	"sync/atomic"
+	"time"
+
+	"comx.com/golang-base-project/library/cert"
 	"github.com/go-sql-driver/mysql"
 	"github.com/pkg/errors"
 	gorm_mysql "gorm.io/driver/mysql"
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
-	"log"
-	"sync"
-	"sync/atomic"
-	"time"
+
 	// import mysql
 	_ "github.com/golang-migrate/migrate/v4/database/mysql"
 	// import file

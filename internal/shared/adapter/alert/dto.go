@@ -2,9 +2,10 @@ package alert
 
 import (
 	"fmt"
-	"gimo.com/golang-base-project/internal/shared/constant"
-	"gimo.com/golang-base-project/internal/shared/gerror"
 	"time"
+
+	"comx.com/golang-base-project/internal/shared/constant"
+	"comx.com/golang-base-project/internal/shared/gerror"
 )
 
 type Alert struct {
@@ -32,7 +33,7 @@ func FromInternalException(err error) *Alert {
 	}
 }
 
-func FromGimoException(e gerror.GError) *Alert {
+func FromComxException(e gerror.GError) *Alert {
 	return &Alert{
 		ActivityTitle: fmt.Sprintf("%d %s", e.HttpStatus, e.Code),
 		Service:       constant.SERVICE_NAME,

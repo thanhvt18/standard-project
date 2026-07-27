@@ -3,13 +3,14 @@ package migrate
 import (
 	"database/sql"
 	"fmt"
-	"gimo.com/golang-base-project/library/gdatabase"
-	"github.com/golang-migrate/migrate/v4/database/mysql"
-	"github.com/urfave/cli/v2"
 	"io/ioutil"
 	"strconv"
 	"strings"
 	"time"
+
+	"comx.com/golang-base-project/library/gdatabase"
+	"github.com/golang-migrate/migrate/v4/database/mysql"
+	"github.com/urfave/cli/v2"
 
 	migrateV4 "github.com/golang-migrate/migrate/v4"
 	// import mysql

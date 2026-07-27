@@ -2,10 +2,11 @@ package gconsumer
 
 import (
 	"fmt"
-	"gimo.com/golang-base-project/internal/shared/adapter/alert"
-	"github.com/IBM/sarama"
 	"log/slog"
 	"runtime"
+
+	"comx.com/golang-base-project/internal/shared/adapter/alert"
+	"github.com/IBM/sarama"
 )
 
 // GConsumerGroupHandler represents a Sarama consumer group consumer

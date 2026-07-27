@@ -1,7 +1,7 @@
 package configs
 
 import (
-	"gimo.com/golang-base-project/internal/shared/utils/jsoniter"
+	"comx.com/golang-base-project/internal/shared/utils/jsoniter"
 )
 
 type (

@@ -1,11 +1,11 @@
 package authorizer
 
 import (
-	"gimo.com/golang-base-project/internal/shared/constant"
-	"gimo.com/golang-base-project/internal/shared/gerror"
-	"gimo.com/golang-base-project/internal/shared/utils/jsoniter"
-	"gimo.com/golang-base-project/internal/shared/utils/response"
-	"gimo.com/golang-base-project/internal/shared/utils/zaplog_util"
+	"comx.com/golang-base-project/internal/shared/constant"
+	"comx.com/golang-base-project/internal/shared/gerror"
+	"comx.com/golang-base-project/internal/shared/utils/jsoniter"
+	"comx.com/golang-base-project/internal/shared/utils/response"
+	"comx.com/golang-base-project/internal/shared/utils/zaplog_util"
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
 )
@@ -23,7 +23,7 @@ func DoFilterIAMMiddleware() gin.HandlerFunc {
 			err := jsoniter.Unmarshal([]byte(userInfoStr), &globalUser)
 			if err != nil {
 				zaplog_util.Extract(c).Error("error parse globalUser failed", zap.Error(err))
-				response.WriteGimoError(c, gerror.ErrAccessDenied)
+				response.WriteComxError(c, gerror.ErrAccessDenied)
 				return
 			}
 

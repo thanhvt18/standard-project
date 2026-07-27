@@ -1,11 +1,11 @@
 package v1
 
 import (
-	"gimo.com/golang-base-project/internal/api/controller/rest/ainternal/v1/dto"
-	"gimo.com/golang-base-project/internal/api/service/saccount"
-	"gimo.com/golang-base-project/internal/shared/gerror"
-	"gimo.com/golang-base-project/internal/shared/utils/response"
-	"gimo.com/golang-base-project/internal/shared/utils/zaplog_util"
+	"comx.com/golang-base-project/internal/api/controller/rest/ainternal/v1/dto"
+	"comx.com/golang-base-project/internal/api/service/saccount"
+	"comx.com/golang-base-project/internal/shared/gerror"
+	"comx.com/golang-base-project/internal/shared/utils/response"
+	"comx.com/golang-base-project/internal/shared/utils/zaplog_util"
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
 )
@@ -37,13 +37,13 @@ func (a AccountController) UseRoutes(r *gin.Engine) {
 func (a AccountController) GetAccount(c *gin.Context) {
 	account := a.accountService.GetAccountById(c, 111)
 	r := gin.H{"message": account}
-	response.WriteGimoResponse(c, r)
+	response.WriteComxResponse(c, r)
 }
 
 func (a AccountController) CreateNewAccount(c *gin.Context) {
 	var request dto.CreateNewAccountRequest
 	if err := c.ShouldBindJSON(&request); err != nil {
-		response.WriteGimoError(c, gerror.ErrBadRequest.WithParam(err.Error()))
+		response.WriteComxError(c, gerror.ErrBadRequest.WithParam(err.Error()))
 		return
 	}
 

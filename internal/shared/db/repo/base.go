@@ -1,7 +1,7 @@
 package repo
 
 import (
-	"gimo.com/golang-base-project/internal/shared/db/entities"
+	"comx.com/golang-base-project/internal/shared/db/entities"
 	"gorm.io/gorm"
 )
 
